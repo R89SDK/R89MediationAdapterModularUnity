@@ -1,12 +1,15 @@
 # Refinery89 Modular Mediation SDK for Unity
 
-Modular Unity distribution of the **Refinery89** Google Mobile Ads (AdMob) mediation stack.
+Modular Unity distribution of the **Refinery89** Google Mobile Ads (AdMob/GAM) mediation stack.
 Pick only the modules you need instead of pulling one monolithic package.
 
 Each package here is a headless [EDM4U](https://github.com/googlesamples/unity-jar-resolver)
 dependency resolver. It contains no C# runtime code; it only maps the native Android (Maven)
 and iOS (CocoaPods) libraries into your build. Standard Google Mobile Ads SDK initialization
 drives the mediation waterfall.
+
+On **Android**, the stack runs on the Google Mobile Ads **Next-Gen** SDK. On **iOS**, it runs on the
+regular Google Mobile Ads SDK. The package names are identical on both platforms.
 
 ---
 
@@ -16,7 +19,8 @@ Refinery89 mediation ships through two independent distribution routes. Choose o
 
 ### 1. Main SDK Route (all-in-one)
 
-The original single package that bundles everything. Already published on OpenUPM.
+The single package that bundles everything. It is published separately from its own repository,
+not from this one.
 
 ```bash
 openupm add com.refinery89.sdk.mediation
@@ -40,13 +44,22 @@ explicit. Everything below describes this route.
 
 You compose your integration from three layers:
 
-1. **Base** - the core native libraries. Always required.
-2. **Addon** - the R89 layer plus the Google (AdMob) bridge. Pick the R89 variant that fits.
-3. **Adapters** - one package per mediation network. Add the ones you sell.
+1. **Base** - the core native libraries. Always required. It handles the AdMob / Google Ad Manager
+   (GAM) mediation custom event adapter communication, and calls the ad sources you add.
+2. **Addons (ad sources)** - what the base can call: the Google ad source (Google demand), the R89
+   ad source, or the R89 Base ad source (which lets you pick individual mediation adapters).
+   Every addon is optional, but you need **at least one** of them for mediation to work.
+3. **Adapters** - one package per mediation network (for example AppLovin). They plug into the
+   R89 Base addon. Add the ones you sell.
+
+Not sure which setup fits your app? The Refinery89 team can guide you through your setup. See
+[Support](#support).
 
 ### R89 addon variants
 
-There are two R89 addon packages. Add **one** of them:
+If you want R89 demand, there are two R89 addon packages. Add **one** of them. The Google addon is
+separate and only adds Google demand. Neither the Google addon nor an R89 addon is required on its
+own, as long as you add at least one addon.
 
 | Package | Modular? | Use when |
 | --- | --- | --- |
@@ -62,16 +75,19 @@ You do not need to add individual adapter packages when using the non-modular
 
 ### Base and addons
 
-| Unity package | Android artifact | iOS pod | Purpose |
+| Unity package | Android artifact (Next-Gen) | iOS pod | Purpose |
 | --- | --- | --- | --- |
-| `com.refinery89.sdk.mediation-base` | `com.refinery89.androidsdk:mediation-base` | `R89MediationBase` | Core native libraries. Always required. |
-| `com.refinery89.sdk.mediation-addon-google` | `com.refinery89.androidsdk:mediation-addon-google` | `R89MediationAddonGoogle` | Bridges R89 mediation to the Google Mobile Ads (AdMob) SDK. |
-| `com.refinery89.sdk.mediation-addon-r89-base` | `com.refinery89.androidsdk:mediation-addon-r89-base` | `R89MediationAddonR89Base` | Modular R89 addon. Supports optional `gma*` adapter modules. |
-| `com.refinery89.sdk.mediation-addon-r89` | `com.refinery89.androidsdk:mediation-addon-r89` | `R89MediationAddonR89` | Non-modular R89 addon. Bundles every adapter. |
+| `com.refinery89.sdk.mediation-base` | `com.refinery89.androidsdk:mediation-base:1.2.6` | `R89MediationBase` 1.2.6 | Core native libraries. Always required. Handles the AdMob / GAM bridge (custom event adapter communication). |
+| `com.refinery89.sdk.mediation-addon-google` | `com.refinery89.androidsdk:mediation-addon-google-nextgen:1.0.0` | `R89MediationAddonGoogle` 1.0.0 | Google ad source (Google demand). Optional; use alone or with an R89 addon. |
+| `com.refinery89.sdk.mediation-addon-r89-base` | `com.refinery89.androidsdk:mediation-addon-r89-base:1.0.0` | `R89MediationAddonR89Base` 1.0.0 | Modular R89 ad source (R89 demand). Optional. Supports optional `gma*` adapter modules. |
+| `com.refinery89.sdk.mediation-addon-r89` | `com.refinery89.androidsdk:mediation-addon-r89:1.0.0` | `R89MediationAddonR89` 1.0.0 | Non-modular R89 ad source (R89 demand). Optional. Bundles every adapter. |
+
+On Android, the stack runs on the Google Mobile Ads **Next-Gen** SDK. On iOS, it runs on the
+regular Google Mobile Ads SDK. The Unity package names are the same on both platforms.
 
 ### Adapters
 
-| Unity package | Android artifact | iOS pod | Extra Maven repo |
+| Unity package | Android artifact (1.0.1) | iOS pod (1.0.1) | Extra Maven repo |
 | --- | --- | --- | --- |
 | `com.refinery89.sdk.adapters.gmaapplovin` | `com.refinery89.androidsdk.adapters:gmaAppLovin` | `R89GmaAppLovinAdapter` | - |
 | `com.refinery89.sdk.adapters.gmadtexchange` | `com.refinery89.androidsdk.adapters:gmaDtExchange` | `R89GmaDtExchangeAdapter` | - |
@@ -88,7 +104,7 @@ You do not need to add individual adapter packages when using the non-modular
 
 The "Extra Maven repo" column lists the third-party Android repository each adapter injects
 into your Gradle resolution. Adapters without a listed repo resolve from Maven Central /
-Google Maven only. All native modules are published at version `1.2.5-beta.2`.
+Google Maven only. Every adapter is published at version `1.0.1` on both platforms.
 
 ---
 
@@ -96,7 +112,7 @@ Google Maven only. All native modules are published at version `1.2.5-beta.2`.
 
 ### R89 + Unity Ads only (modular)
 
-Add exactly three packages:
+Add exactly three packages (the base, one R89 addon, and the adapter):
 
 ```bash
 openupm add com.refinery89.sdk.mediation-base
@@ -104,13 +120,13 @@ openupm add com.refinery89.sdk.mediation-addon-r89-base
 openupm add com.refinery89.sdk.adapters.gmaunity
 ```
 
-Want the Google AdMob bridge alongside it? Add the Google addon too:
+Want Google demand as an additional ad source? Add the Google addon too:
 
 ```bash
 openupm add com.refinery89.sdk.mediation-addon-google
 ```
 
-### R89 + Unity Ads + Meta + AppLovin (modular)
+### R89 + Google + Unity Ads + Meta + AppLovin (modular)
 
 ```bash
 openupm add com.refinery89.sdk.mediation-base
@@ -127,6 +143,12 @@ openupm add com.refinery89.sdk.adapters.gmaapplovin
 openupm add com.refinery89.sdk.mediation-base
 openupm add com.refinery89.sdk.mediation-addon-r89
 openupm add com.refinery89.sdk.mediation-addon-google
+```
+
+Or, you can just use single package:
+
+```bash
+openupm add com.refinery89.sdk.mediation
 ```
 
 ---
@@ -147,7 +169,7 @@ openupm add <package-name>
 2. Under **Scoped Registries**, add:
    * **Name**: `OpenUPM`
    * **URL**: `https://package.openupm.com`
-   * **Scope(s)**: `com.refinery89`, `com.google.ads.mobile`, `com.google.external-dependency-manager`
+   * **Scope(s)**: `com.refinery89`, `com.google` (this is the scope Google's docs use for the Google Mobile Ads plugin)
 3. **Window > Package Manager**, filter to **Packages: My Registries**, then install the modules you want.
 
 ### Option 3: Unity Package Manager (Git URL, subfolder)
@@ -169,16 +191,22 @@ https://github.com/R89SDK/R89MediationAdapterModularUnity.git?path=Packages/com.
 ## Requirements
 
 * **Unity**: `2021.3` (LTS) or higher
-* **Google Mobile Ads Unity Plugin**: `v8.0.0`+ (tested with `v9.1.0`+)
-* **External Dependency Manager for Unity (EDM4U)**: `v1.2.178`+
-* **Android**: API level 23+
-* **iOS**: 13.0+
+* **Google Mobile Ads Unity Plugin**: `v11.1.0`+ (the first version with the Android Next-Gen toggle). `com.google.ads.mobile` is the same package for the Next-Gen and legacy Android SDKs; Next-Gen is turned on in its settings (see [Android](#android)). Plugin `v11.6.0`+ itself requires Unity 2022.3 or higher.
+* **External Dependency Manager for Unity (EDM4U)**: installed automatically by the Google Mobile Ads plugin. You do not need to add it yourself.
+* **Android**: minimum API level 24+ (required by the Next-Gen SDK). Google recommends target API level 35+.
+* **iOS**: 13.0+ (Google recommends Xcode 16.0+ and CocoaPods)
 
 ---
 
 ## Native dependency resolution
 
 ### Android
+The Android modules use the Google Mobile Ads **Next-Gen** SDK. In
+the Unity editor, select **Assets > Google Mobile Ads > Settings** and enable both **Switch Google Mobile Ads
+Android Architecture** and **GMA Next-Gen SDK**. See Google's [Install GMA Next-Gen SDK](https://developers.google.com/admob/unity/android-next) guide. Then set **Minimum API
+Level** to Android 7.0 (API level 24) or higher under
+**File > Build Profiles > Player Settings > Android > Other Settings > Identification**.
+
 Dependencies resolve during build, or via **Assets > External Dependency Manager >
 Android Resolver > Resolve**. Each package injects only the Maven artifacts and third-party
 repositories it needs, so your Gradle files stay lean.
@@ -213,22 +241,13 @@ public class AdManager : MonoBehaviour
 
 ---
 
-## Publishing to OpenUPM
-
-This repo is a monorepo. Each package is submitted to OpenUPM separately. Reference metadata
-files live in [`.openupm/`](.openupm), one `<package-name>.yml` per package, along with a
-submission checklist. See [.openupm/SUBMISSION.md](.openupm/SUBMISSION.md).
-
-All packages share version `1.2.5-beta.2`, so a single Git tag `v1.2.5-beta.2` builds all of
-them (synchronized versioning). If you ever need per-package versions, switch to prefixed tags
-and set `gitTagPrefix` in each package's OpenUPM YAML.
-
----
-
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).
 
 ## Support
+
+Have doubts about your setup, or not sure which addons and adapters you need? The Refinery89 team
+can guide you.
 
 [mobile_development@refinery89.com](mailto:mobile_development@refinery89.com) | [refinery89.com](https://refinery89.com)

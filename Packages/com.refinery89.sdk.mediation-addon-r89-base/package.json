@@ -1,6 +1,6 @@
 {
   "name": "com.refinery89.sdk.mediation-addon-r89-base",
-  "version": "1.2.5-beta.2",
+  "version": "1.2.6",
   "displayName": "Refinery89 Mediation Addon - R89 Base (Modular)",
   "description": "Modular Refinery89 addon. This is the modular variant of the R89 mediation addon that supports optional adapter modules (Unity, AppLovin, Meta, and more). Pair it with the individual gma* adapter packages you need.",
   "unity": "2021.3",
@@ -20,12 +20,10 @@
     "edm4u"
   ],
   "dependencies": {
-    "com.google.external-dependency-manager": "1.2.178",
-    "com.google.ads.mobile": "9.1.0"
+    "com.google.ads.mobile": "11.1.0"
   },
   "openupm": {
     "dependencies": [
-      "com.google.external-dependency-manager",
       "com.google.ads.mobile"
     ]
   },

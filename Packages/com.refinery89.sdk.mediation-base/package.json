@@ -1,8 +1,8 @@
 {
   "name": "com.refinery89.sdk.mediation-base",
-  "version": "1.2.5-beta.2",
+  "version": "1.2.6",
   "displayName": "Refinery89 Mediation Base",
-  "description": "Base module for the Refinery89 Google Mobile Ads mediation stack. Resolves the core native Android and iOS libraries required by all other Refinery89 mediation modules.",
+  "description": "Base module for the Refinery89 Google Mobile Ads mediation stack. Handles the AdMob/GAM mediation custom event adapter communication and calls the ad sources you add (Google, R89, or R89 Base). Every ad source addon is optional, but at least one is needed for mediation to work.",
   "unity": "2021.3",
   "unityRelease": "0f1",
   "author": {
@@ -20,12 +20,10 @@
     "edm4u"
   ],
   "dependencies": {
-    "com.google.external-dependency-manager": "1.2.178",
-    "com.google.ads.mobile": "9.1.0"
+    "com.google.ads.mobile": "11.1.0"
   },
   "openupm": {
     "dependencies": [
-      "com.google.external-dependency-manager",
       "com.google.ads.mobile"
     ]
   },

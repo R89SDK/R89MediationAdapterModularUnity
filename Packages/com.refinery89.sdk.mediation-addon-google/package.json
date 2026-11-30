@@ -1,8 +1,8 @@
 {
   "name": "com.refinery89.sdk.mediation-addon-google",
-  "version": "1.2.5-beta.2",
+  "version": "1.2.6",
   "displayName": "Refinery89 Mediation Addon - Google",
-  "description": "Google addon for the Refinery89 mediation stack. Resolves the native libraries that bridge Refinery89 mediation with the Google Mobile Ads (AdMob) SDK.",
+  "description": "Google demand addon for the Refinery89 mediation stack. Adds Google as an ad source (Google demand) that the mediation base can call. The AdMob/GAM bridge itself is handled by the base module. Android uses the Google Next-Gen SDK; iOS uses the regular Google Mobile Ads SDK.",
   "unity": "2021.3",
   "unityRelease": "0f1",
   "author": {
@@ -20,12 +20,10 @@
     "edm4u"
   ],
   "dependencies": {
-    "com.google.external-dependency-manager": "1.2.178",
-    "com.google.ads.mobile": "9.1.0"
+    "com.google.ads.mobile": "11.1.0"
   },
   "openupm": {
     "dependencies": [
-      "com.google.external-dependency-manager",
       "com.google.ads.mobile"
     ]
   },

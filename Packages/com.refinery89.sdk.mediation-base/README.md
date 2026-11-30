@@ -8,8 +8,11 @@ resolver. It contains no C# runtime code; it only maps native Android and iOS li
 
 | Platform | Native module |
 | --- | --- |
-| Android | `com.refinery89.androidsdk:mediation-base:1.2.5-beta.2` |
-| iOS | `R89MediationBase` `1.2.5-beta.2` (minTargetSdk 13.0) |
+| Android | `com.refinery89.androidsdk:mediation-base:1.2.6` (Google Next-Gen stack) |
+| iOS | `R89MediationBase` `1.2.6` (minTargetSdk 13.0) |
+
+On Android the Refinery89 mediation stack runs on the Google Mobile Ads **Next-Gen** SDK. On iOS it
+runs on the regular Google Mobile Ads SDK.
 
 ### Extra Maven repositories injected
 
@@ -34,13 +37,19 @@ https://github.com/R89SDK/R89MediationAdapterModularUnity.git?path=Packages/com.
 ## Requirements
 
 * Unity 2021.3 (LTS) or higher
-* Google Mobile Ads Unity Plugin v8.0.0+ (tested with v9.1.0+)
-* External Dependency Manager for Unity (EDM4U) v1.2.178+
+* Google Mobile Ads Unity Plugin v11.1.0+ (required for the Android Next-Gen SDK). Plugin v11.6.0+ itself requires Unity 2022.3 or higher.
+* External Dependency Manager for Unity (EDM4U) is installed automatically by the Google Mobile Ads plugin.
+* Android: minimum API level 24 (Android 7.0). In the Unity editor, enable
+  **Assets > Google Mobile Ads > Settings > Switch Google Mobile Ads Android Architecture** and **GMA Next-Gen SDK**
+  (plugin v11.1.0+; see https://developers.google.com/admob/unity/android-next).
+* iOS: 13.0+
 
 ## License
 
 Apache-2.0. See the repository [LICENSE](https://github.com/R89SDK/R89MediationAdapterModularUnity/blob/main/LICENSE).
 
 ## Support
+
+Have doubts about your setup? The Refinery89 team can guide you.
 
 [mobile_development@refinery89.com](mailto:mobile_development@refinery89.com) | [refinery89.com](https://refinery89.com)

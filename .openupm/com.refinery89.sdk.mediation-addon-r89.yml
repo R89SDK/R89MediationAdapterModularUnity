@@ -1,5 +1,3 @@
-# OpenUPM package metadata for com.refinery89.sdk.mediation-addon-r89
-# Submit as a separate PR to https://github.com/openupm/openupm (data/packages/).
 name: com.refinery89.sdk.mediation-addon-r89
 displayName: Refinery89 Mediation Addon - R89 (All-in-one)
 description: "Non-modular Refinery89 addon. This variant bundles every supported mediation adapter in a single module. Use it when you want all adapters without selecting them individually."
@@ -11,6 +9,6 @@ topics:
   - utilities
 gitTagPrefix: ''
 gitTagIgnore: ''
-minVersion: '1.2.5-beta.2'
+minVersion: '1.2.6'
 readme: 'main:Packages/com.refinery89.sdk.mediation-addon-r89/README.md'
 hunter: R89SDK

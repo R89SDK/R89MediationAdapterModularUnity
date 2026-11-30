@@ -1,8 +1,8 @@
 {
   "name": "com.refinery89.sdk.adapters.gmadtexchange",
-  "version": "1.2.5-beta.2",
+  "version": "1.2.6",
   "displayName": "Refinery89 GMA Adapter - DT Exchange",
-  "description": "Refinery89 modular mediation adapter for DT Exchange. Resolves the native Android and iOS libraries for the DT Exchange line item. Requires the Refinery89 mediation base and an R89 addon module.",
+  "description": "Refinery89 modular mediation adapter for DT Exchange. Resolves the native Android and iOS libraries for the DT Exchange line item. Requires the Refinery89 mediation base and the R89 Base addon module.",
   "unity": "2021.3",
   "unityRelease": "0f1",
   "author": {
@@ -20,12 +20,10 @@
     "edm4u"
   ],
   "dependencies": {
-    "com.google.external-dependency-manager": "1.2.178",
-    "com.google.ads.mobile": "9.1.0"
+    "com.google.ads.mobile": "11.1.0"
   },
   "openupm": {
     "dependencies": [
-      "com.google.external-dependency-manager",
       "com.google.ads.mobile"
     ]
   },
